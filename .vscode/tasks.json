@@ -1,0 +1,36 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build All (Maven)",
+			"type": "shell",
+			"command": "mvn",
+			"args": [
+				"-q",
+				"-f",
+				"am-parent/pom.xml",
+				"clean",
+				"install"
+			],
+			"problemMatcher": [
+				"$maven"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run Web (Spring Boot)",
+			"type": "shell",
+			"command": "mvn",
+			"args": [
+				"-f",
+				"am-parent/am-web/pom.xml",
+				"spring-boot:run"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$maven"
+			],
+			"group": "build"
+		}
+	]
+}
